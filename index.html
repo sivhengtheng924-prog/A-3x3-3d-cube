@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3x3 Cube</title>
+  <link rel="stylesheet" href="Cube.css">
+</head>
+<body>
+  <!-- ADD THIS right inside <body> -->
+<div id="home-screen" class="overlay">
+  <div class="menu-card">
+    <h2>3x3 CUBE</h2>
+    <p class="subtitle">SOLVE. TWIST. REPEAT.</p>
+
+    <div class="menu-actions">
+      <button id="btn-play" class="primary-btn">Play Game</button>
+      <button id="btn-guide" class="secondary-btn">How to Solve</button>
+      <button id="btn-play-scramble" class="secondary-btn">Play Scrambled</button>
+      <button id="btn-theme" class="secondary-btn">Theme: Auto</button>
+      <button id="btn-bg" class="secondary-btn">Background: Room</button>
+      <input type="file" id="bg-file" accept="image/*" hidden>
+    </div>
+
+    <div class="controls-hint">
+      <strong>Controls:</strong> Swipe a face to turn a layer, tap a face to turn it, drag the background to rotate. Keys <code>F R U L D B</code> (Shift = reverse)
+    </div>
+  </div>
+</div>
+
+  <!-- REPLACE your old <h1> and <p> with these -->
+<div id="guide" class="overlay hidden">
+  <div class="guide-card">
+    <h2>HOW TO SOLVE</h2>
+    <p class="guide-sub">Layer by layer, 5 steps</p>
+    <p class="guide-note">Letters are faces: F front, R right, U up, L left, D down, B back. ↻ turn clockwise, ↺ turn counterclockwise, 2 turn twice.</p>
+    <div id="guide-steps"></div>
+    <a href="https://www.speedcube.com.au/pages/how-to-solve-a-rubiks-cube" target="_blank" rel="noopener">Full video and diagrams</a>
+    <button id="guide-close" class="primary-btn">Back</button>
+  </div>
+</div>
+  <header class="top-bar">
+    <button id="btn-menu" class="icon-btn" title="Back to Home">☰ Menu</button>
+    <h1>3x3 Cube</h1>
+    <button id="btn-moves" class="icon-btn">Moves</button>
+  </header>
+
+  <p class="hint-text">Drag to rotate the view. Tap buttons or press F R U L D B (hold Shift for reverse).</p>
+  <div id="c"></div>
+  <div class="pad" id="pad"></div>
+  <div class="pad">
+    <button class="wide" id="scr">Scramble</button>
+    <button class="wide" id="slv">Solve</button>
+    <button class="wide" id="rst">Reset</button>
+  </div>
+  <div id="moves-panel" hidden>
+  <div class="mp-title">Type a sequence</div>
+  <div class="mp-row">
+    <input id="seq" placeholder="F R2 U'" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button id="seq-go">Apply</button>
+  </div>
+  <p id="seq-msg">F U R B L D turn the faces. ' turns the other way, 2 is a half turn. M E S turn the middle layers.</p>
+  <div id="mp-grid"></div>
+  <button id="mp-close">Done</button>
+</div>
+<div id="speed-box">
+  <label for="speed">Speed</label>
+  <input type="range" id="speed" min="1" max="10" value="5">
+  <span id="speed-val">Normal</span>
+</div>
+<div id="sol-panel" hidden>
+  <div class="mp-title">Solution</div>
+  <div id="sol-moves"></div>
+  <div id="sol-count">Move 0 of 0</div>
+  <div class="sol-row">
+    <button id="sol-prev">Previous</button>
+    <button id="sol-next">Next</button>
+  </div>
+  <div class="sol-row">
+    <button id="sol-rev">Reverse</button>
+    <button id="sol-play">Play</button>
+  </div>
+  <button id="sol-exit">Exit</button>
+</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="Cube.js"></script>
+</body>
+</html>
